@@ -735,9 +735,11 @@ body { font-weight: 400; letter-spacing: .01em; }
 /* ---------- Frase: franja más baja con adorno en las 4 esquinas ---------- */
 .quote { position: relative; }
 .quote .wrap { padding: 40px 0; }
-.quote .divider { margin-top: 14px; }
+.quote .divider { margin-top: 14px; gap: 18px; }
+.quote .divider svg { width: 32px; height: 32px; }
+.quote .divider::before, .quote .divider::after { width: 120px; }
 .quote::before, .quote::after, .quote .wrap::before, .quote .wrap::after {
-  content: ""; position: absolute; width: 70px; height: 70px; pointer-events: none;
+  content: ""; position: absolute; width: 50px; height: 50px; pointer-events: none;
   background: url("../img/adorno-esquina.png") center / contain no-repeat; opacity: .9;
 }
 .quote::before { top: 12px; left: 14px; transform: scaleX(-1); }
@@ -746,7 +748,7 @@ body { font-weight: 400; letter-spacing: .01em; }
 .quote .wrap::after { bottom: 12px; right: 14px; transform: scaleY(-1); }
 @media (max-width: 860px) {
   .quote .wrap { padding: 44px 40px; }
-  .quote::before, .quote::after, .quote .wrap::before, .quote .wrap::after { width: 52px; height: 52px; }
+  .quote::before, .quote::after, .quote .wrap::before, .quote .wrap::after { width: 38px; height: 38px; }
   .quote::before, .quote::after { top: 8px; }
   .quote .wrap::before, .quote .wrap::after { bottom: 8px; }
   .quote::before, .quote .wrap::before { left: 8px; }
