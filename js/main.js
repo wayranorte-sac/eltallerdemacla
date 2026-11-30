@@ -393,13 +393,12 @@
   if (catalogo) {
     const tabsBox = $("#tabs");
     tabsBox.innerHTML =
-      `<button class="tab" role="tab" data-filter="todos">Todos</button>` +
       CLAVES.map((k) => `<button class="tab" role="tab" data-filter="${k}">${COLECCIONES[k].nombre}</button>`).join("");
     const tabs = $$(".tab", tabsBox);
     const buscador = $("#buscar");
     const intro = $("#intro-coleccion");
     const params = new URLSearchParams(location.search);
-    let filtro = CLAVES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "todos";
+    let filtro = CLAVES.includes(location.hash.slice(1)) ? location.hash.slice(1) : CLAVES[0];
 
     tabs.forEach((t) => {
       const c = t.dataset.filter;
@@ -424,7 +423,7 @@
       tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.filter === filtro));
       const q = sinTildes(buscador.value.trim());
       lista = PRODUCTOS.filter((p) =>
-        (filtro === "todos" || p.coleccion === filtro) &&
+        (q !== "" || p.coleccion === filtro) &&
         (!q || sinTildes(p.nombre + " " + COLECCIONES[p.coleccion].nombre).includes(q))
       );
       if (filtro === "todos") {
