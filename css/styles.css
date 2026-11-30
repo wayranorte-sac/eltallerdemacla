@@ -732,6 +732,27 @@ body { font-weight: 400; letter-spacing: .01em; }
 .quote .divider { color: var(--brand-crema); }
 .quote .divider::before, .quote .divider::after { background: rgba(245, 245, 235, .55); }
 
+/* ---------- Frase: franja más baja con adorno en las 4 esquinas ---------- */
+.quote { position: relative; }
+.quote .wrap { padding: 40px 0; }
+.quote .divider { margin-top: 14px; }
+.quote::before, .quote::after, .quote .wrap::before, .quote .wrap::after {
+  content: ""; position: absolute; width: 70px; height: 70px; pointer-events: none;
+  background: url("../img/adorno-esquina.png") center / contain no-repeat; opacity: .9;
+}
+.quote::before { top: 12px; left: 14px; transform: scaleX(-1); }
+.quote::after { top: 12px; right: 14px; }
+.quote .wrap::before { bottom: 12px; left: 14px; transform: scale(-1, -1); }
+.quote .wrap::after { bottom: 12px; right: 14px; transform: scaleY(-1); }
+@media (max-width: 860px) {
+  .quote .wrap { padding: 44px 40px; }
+  .quote::before, .quote::after, .quote .wrap::before, .quote .wrap::after { width: 52px; height: 52px; }
+  .quote::before, .quote::after { top: 8px; }
+  .quote .wrap::before, .quote .wrap::after { bottom: 8px; }
+  .quote::before, .quote .wrap::before { left: 8px; }
+  .quote::after, .quote .wrap::after { right: 8px; }
+}
+
 /* ---------- Quiénes somos ---------- */
 .story-media .creadora {
   width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px var(--radius) var(--radius);
