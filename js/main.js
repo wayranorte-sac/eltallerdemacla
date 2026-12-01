@@ -73,7 +73,7 @@
 
   // Enlaces a colecciones en el pie de página (se generan desde data.js)
   $$("[data-colecciones]").forEach((li) => {
-    li.outerHTML = CLAVES.map((k) => `<li><a href="productos.html#${k}">${COLECCIONES[k].nombre}</a></li>`).join("");
+    li.outerHTML = CLAVES.map((k) => `<li><a href="/productos#${k}">${COLECCIONES[k].nombre}</a></li>`).join("");
   });
 
   // Tarjetas de colecciones en el Inicio
@@ -88,7 +88,7 @@
         e.pos ? `--pos:${e.pos}` : ""
       ].filter(Boolean).join(";");
       return `
-        <a class="collection reveal" href="productos.html#${k}">
+        <a class="collection reveal" href="/productos#${k}">
           <div class="media"><img src="${c.portada}" alt="Colección ${c.nombre}" loading="lazy" style="${vars}"></div>
           <div class="info">
             <h3>${c.nombre}</h3>
@@ -231,7 +231,7 @@
         ${ICON.heart}
         Aún no has elegido piezas.<br>Toca el corazón ♡ de las que más te gusten
         y consúltalas todas juntas por WhatsApp.<br><br>
-        <a class="link-arrow" href="productos.html">Ver productos</a></li>`;
+        <a class="link-arrow" href="/productos">Ver productos</a></li>`;
       foot.style.display = "none";
       return;
     }
