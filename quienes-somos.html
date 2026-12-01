@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Quiénes somos | El Taller de Macla</title>
   <meta name="description" content="Conoce a Maríaclaudia, creadora de El Taller de Macla: virgencitas y angelitos hechos a mano con mucho amor y especial cuidado en cada detalle.">
   <meta property="og:title" content="El Taller de Macla">
@@ -63,7 +65,7 @@
         <div class="story-media reveal">
           <!-- Foto de perfil de la creadora: guarda la foto como img/creadora.jpg -->
           <img class="creadora" src="img/creadora.jpg" alt="Maríaclaudia, creadora de El Taller de Macla"
-               onerror="this.onerror=null;this.src='img/logo-icono.png';this.classList.add('is-placeholder')">
+               data-respaldo="img/logo-icono.png">
           <div class="stamp"><img src="img/logo-icono.png" alt=""></div>
         </div>
         <div class="reveal">
