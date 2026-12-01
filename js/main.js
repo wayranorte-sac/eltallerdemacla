@@ -17,6 +17,18 @@
   const byId = (id) => PRODUCTOS.find((p) => p.id === id);
   const sinTildes = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
+  /* ---------- Imagen de respaldo si una foto no carga (data-respaldo) ---------- */
+  $$("img[data-respaldo]").forEach((img) => {
+    const respaldo = img.dataset.respaldo;
+    const usarRespaldo = () => {
+      if (img.getAttribute("src") === respaldo) return;
+      img.src = respaldo;
+      img.classList.add("is-placeholder");
+    };
+    if (img.complete && img.naturalWidth === 0) usarRespaldo();
+    else img.addEventListener("error", usarRespaldo, { once: true });
+  });
+
   /* ---------- Mensajes de WhatsApp (sin emojis para que se vean bien en todos los equipos) ---------- */
   const waLink = (texto) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
 
